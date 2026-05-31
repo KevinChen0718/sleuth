@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sleuth · 雲端偵探事務所 — Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --clay:#D87C56;        /* 陶土橘 */
+    --clay-deep:#b75f3c;
+    --forest:#2D5F4E;      /* 深森綠 */
+    --forest-deep:#1f4639;
+    --cream:#F6EFE6;       /* 米白 */
+    --paper:#FBF6EE;
+    --ink:#2A2622;
+    --muted:#7d756c;
+    --line:#e4d8c8;
+    --warn:#c9472f;
+    --ok:#3f7d5e;
+    font-size:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Noto Sans TC",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #efe2d0 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #e7eee9 0%, transparent 55%),
+      var(--cream);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 22px 64px}
+  .mock-banner{
+    background:repeating-linear-gradient(45deg,#2A2622,#2A2622 14px,#36302a 14px,#36302a 28px);
+    color:#f3e9da;border-radius:12px;padding:10px 16px;font-size:.82rem;
+    display:flex;gap:10px;align-items:center;margin-bottom:24px;letter-spacing:.02em;
+  }
+  .mock-banner b{color:var(--clay)}
+
+  /* ---------- Header ---------- */
+  header.brand{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+  .logo{display:flex;align-items:center;gap:14px}
+  .seal{
+    width:58px;height:58px;border-radius:50%;flex:none;
+    background:radial-gradient(circle at 35% 30%, var(--clay) 0%, var(--clay-deep) 100%);
+    color:#fff;display:grid;place-items:center;font-size:26px;
+    box-shadow:0 6px 18px rgba(183,95,60,.35), inset 0 0 0 3px rgba(255,255,255,.25);
+    transform:rotate(-6deg);
+  }
+  .logo h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.9rem;letter-spacing:.04em;line-height:1.1}
+  .logo .en{font-family:"Noto Sans Mono",monospace;color:var(--clay-deep);font-size:.72rem;letter-spacing:.45em;text-transform:uppercase}
+  .tagline{color:var(--muted);font-size:.95rem;max-width:330px;text-align:right;border-left:3px solid var(--clay);padding-left:14px}
+
+  .case-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .chip{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.78rem;color:var(--muted);font-family:"Noto Sans Mono",monospace}
+  .chip b{color:var(--forest)}
+
+  /* ---------- Layout ---------- */
+  .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;align-items:start}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(60,45,30,.07)}
+  .panel-h{padding:15px 20px;border-bottom:1px dashed var(--line);display:flex;align-items:center;gap:9px;font-weight:700}
+  .panel-h .dot{width:9px;height:9px;border-radius:50%;background:var(--clay)}
+  .panel-h small{margin-left:auto;color:var(--muted);font-weight:400;font-family:"Noto Sans Mono",monospace;font-size:.72rem}
+
+  /* photo */
+  .photo{margin:18px;border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative;background:#cdb89c}
+  .photo svg{display:block;width:100%;height:auto}
+  .photo .tag{position:absolute;left:10px;bottom:10px;background:rgba(42,38,34,.82);color:#fff;font-size:.72rem;padding:4px 10px;border-radius:6px;font-family:"Noto Sans Mono",monospace}
+
+  /* timeline */
+  .timeline{padding:6px 22px 22px}
+  .step{position:relative;padding:14px 0 14px 40px;border-left:2px solid var(--line);margin-left:8px}
+  .step:last-child{border-left-color:transparent}
+  .node{position:absolute;left:-12px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:700;box-shadow:0 0 0 4px var(--paper)}
+  .step.warn .node{background:var(--warn)}
+  .step.win .node{background:var(--clay);box-shadow:0 0 0 4px var(--paper),0 0 0 7px rgba(216,124,86,.25)}
+  .phase{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-family:"Noto Sans Mono",monospace}
+  .step.warn .phase{color:var(--warn)}
+  .thought{margin:3px 0 8px;font-size:.98rem}
+  .thought .me{color:var(--forest-deep);font-weight:500}
+  .tool{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:.82rem;font-family:"Noto Sans Mono",monospace;color:var(--ink);margin:2px 0}
+  .tool .k{color:var(--clay-deep);font-weight:700}
+  .found{font-size:.88rem;color:var(--muted);margin-top:6px;padding-left:14px;border-left:2px solid var(--clay)}
+  .found b{color:var(--ink)}
+  .conf{display:inline-block;margin-top:7px;font-size:.74rem;font-family:"Noto Sans Mono",monospace;color:var(--muted)}
+
+  /* report card */
+  .card-col{position:sticky;top:18px}
+  .report{
+    background:linear-gradient(168deg,var(--forest) 0%, var(--forest-deep) 100%);
+    color:#f4efe6;border-radius:20px;padding:26px 24px;position:relative;overflow:hidden;
+    box-shadow:0 18px 44px rgba(31,70,57,.35);
+  }
+  .report::after{content:"";position:absolute;inset:0;background:radial-gradient(420px 220px at 90% 0%, rgba(216,124,86,.35), transparent 60%);pointer-events:none}
+  .report .r-top{display:flex;justify-content:space-between;align-items:center;font-family:"Noto Sans Mono",monospace;font-size:.72rem;letter-spacing:.1em;opacity:.85;position:relative;z-index:1}
+  .verdict-label{font-family:"Noto Sans Mono",monospace;font-size:.72rem;letter-spacing:.3em;color:var(--clay);margin:18px 0 4px;position:relative;z-index:1}
+  .place{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.7rem;line-height:1.25;position:relative;z-index:1}
+  .place .flag{font-size:1.5rem}
+  .meter{height:8px;border-radius:99px;background:rgba(255,255,255,.18);margin:16px 0 6px;overflow:hidden;position:relative;z-index:1}
+  .meter i{display:block;height:100%;width:92%;background:linear-gradient(90deg,var(--clay),#eaa27e);border-radius:99px}
+  .meter-row{display:flex;justify-content:space-between;font-size:.74rem;font-family:"Noto Sans Mono",monospace;opacity:.9;position:relative;z-index:1}
+  .story{font-size:.9rem;line-height:1.75;margin:16px 0;opacity:.95;position:relative;z-index:1}
+  .detour{background:rgba(0,0,0,.18);border-radius:12px;padding:12px 14px;font-size:.84rem;position:relative;z-index:1;border:1px solid rgba(255,255,255,.08)}
+  .detour b{color:var(--clay)}
+  .r-foot{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-between;font-size:.78rem;position:relative;z-index:1}
+  .r-foot .cta{color:#fff;font-weight:700}
+  .r-foot .site{font-family:"Noto Sans Mono",monospace;color:var(--clay);font-size:.72rem}
+
+  .share-hint{margin-top:14px;text-align:center;color:var(--muted);font-size:.8rem}
+  footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.82rem;line-height:1.9}
+  footer b{color:var(--forest)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="mock-banner">⚠️ <b>MOCKUP（假資料）</b>&nbsp;— 這是給 Kevin 看「Sleuth 成品長相」用的視覺稿，不是真的會跑的程式。</div>
+
+  <header class="brand">
+    <div class="logo">
+      <div class="seal">🔍</div>
+      <div>
+        <h1>雲端偵探事務所</h1>
+        <div class="en">S&nbsp;L&nbsp;E&nbsp;U&nbsp;T&nbsp;H</div>
+      </div>
+    </div>
+    <div class="tagline">我給 AI 一張照片，它得靠自己查出這是哪、發生過什麼——還會推錯三次才破案。</div>
+  </header>
+
+  <div class="case-meta">
+    <span class="chip">案件 <b>#001</b></span>
+    <span class="chip">受理 <b>2026-06-01</b></span>
+    <span class="chip">偵探 <b>Sleuth v0.1</b></span>
+    <span class="chip">推理步數 <b>6</b></span>
+    <span class="chip">歧路 <b>1</b></span>
+  </div>
+
+  <div class="grid">
+
+    <!-- LEFT: photo + reasoning timeline -->
+    <div class="panel">
+      <div class="panel-h"><span class="dot"></span>偵探筆記本 · 推理全程 <small>LIVE REASONING</small></div>
+
+      <div class="photo">
+        <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="街景照片佔位圖">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#cfe0e6"/><stop offset="1" stop-color="#eadfce"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="360" fill="url(#sky)"/>
+          <!-- left building w/ azulejo tiles -->
+          <rect x="0" y="40" width="250" height="320" fill="#e8d6bf"/>
+          <g fill="#7fa8c4" opacity="0.8">
+            <rect x="18" y="60" width="46" height="46"/><rect x="78" y="60" width="46" height="46"/><rect x="138" y="60" width="46" height="46"/><rect x="198" y="60" width="46" height="46"/>
+            <rect x="18" y="118" width="46" height="46"/><rect x="78" y="118" width="46" height="46"/><rect x="138" y="118" width="46" height="46"/><rect x="198" y="118" width="46" height="46"/>
+          </g>
+          <rect x="60" y="190" width="48" height="90" fill="#5b4636"/>
+          <rect x="150" y="190" width="48" height="90" fill="#5b4636"/>
+          <!-- right building -->
+          <rect x="430" y="20" width="210" height="340" fill="#dcc4a6"/>
+          <rect x="470" y="70" width="40" height="64" fill="#9c7b56"/><rect x="540" y="70" width="40" height="64" fill="#9c7b56"/>
+          <rect x="470" y="160" width="40" height="64" fill="#9c7b56"/><rect x="540" y="160" width="40" height="64" fill="#9c7b56"/>
+          <!-- street + calçada -->
+          <polygon points="250,360 430,360 360,150 320,150" fill="#cdbfa8"/>
+          <polygon points="250,360 430,360 365,200 315,200" fill="#bdae95" opacity="0.5"/>
+          <!-- tram tracks -->
+          <line x1="320" y1="360" x2="338" y2="160" stroke="#8a8278" stroke-width="3"/>
+          <line x1="360" y1="360" x2="346" y2="160" stroke="#8a8278" stroke-width="3"/>
+          <!-- yellow tram -->
+          <g transform="translate(300,180)">
+            <rect x="0" y="0" width="74" height="58" rx="7" fill="#f2c14e" stroke="#caa033" stroke-width="2"/>
+            <rect x="8" y="9" width="22" height="20" rx="3" fill="#cfe7ef"/>
+            <rect x="42" y="9" width="22" height="20" rx="3" fill="#cfe7ef"/>
+            <rect x="26" y="36" width="22" height="22" fill="#e0a93f"/>
+            <circle cx="18" cy="60" r="6" fill="#3a3a3a"/><circle cx="56" cy="60" r="6" fill="#3a3a3a"/>
+            <text x="37" y="7" font-size="7" fill="#7a5c14" text-anchor="middle" font-family="monospace">28</text>
+          </g>
+        </svg>
+        <span class="tag">街景照 · 使用者上傳</span>
+      </div>
+
+      <div class="timeline">
+
+        <div class="step">
+          <div class="node">1</div>
+          <div class="phase">初步觀察</div>
+          <div class="thought"><span class="me">「歐洲老城、窄巷、有軌電車軌道、彩色磁磚牆……第一直覺：很『南歐』。」</span></div>
+          <div class="tool"><span class="k">vision</span> 影像線索擷取</div>
+          <div class="found">發現：<b>黃色復古電車（車號 28）</b>、<b>葡式碎石路（calçada）</b>、<b>azulejo 磁磚外牆</b></div>
+        </div>
+
+        <div class="step">
+          <div class="node">2</div>
+          <div class="phase">第一個猜測</div>
+          <div class="thought"><span class="me">「有軌電車 + 地中海老城 …… 我猜是西班牙・巴塞隆納。」</span></div>
+          <span class="conf">信心 ▓▓▓▓▓▓░░░░ 60%</span>
+        </div>
+
+        <div class="step">
+          <div class="node">3</div>
+          <div class="phase">出動查證</div>
+          <div class="tool"><span class="k">search</span> 「Barcelona yellow vintage tram old town」</div>
+          <div class="found">發現：巴塞隆納<b>沒有</b>黃色復古電車——那是另一座城市的招牌。線索對不上。</div>
+        </div>
+
+        <div class="step warn">
+          <div class="node">!</div>
+          <div class="phase">假線索 · 自我修正</div>
+          <div class="thought"><span class="me">「等等，我被『南歐老城』騙了。黃色 28 路電車 + azulejo + 碎石路，這組合是<b>另一座城市的指紋</b>……是里斯本。」</span></div>
+        </div>
+
+        <div class="step">
+          <div class="node">4</div>
+          <div class="phase">交叉比對</div>
+          <div class="tool"><span class="k">search</span> 「Lisbon Alfama azulejo alley tram 28」</div>
+          <div class="found">發現：磁磚花色與巷弄坡度<b>高度吻合 Alfama 阿爾法瑪老城區</b></div>
+        </div>
+
+        <div class="step">
+          <div class="node">5</div>
+          <div class="phase">收網確認</div>
+          <div class="tool"><span class="k">search</span> 查牆上店招店名 → 定位街廓</div>
+          <div class="found">發現：招牌餐館確實位於 Alfama 某巷。<b>三條獨立線索全部對齊。</b></div>
+          <span class="conf">信心 ▓▓▓▓▓▓▓▓▓░ 92%</span>
+        </div>
+
+        <div class="step win">
+          <div class="node">✓</div>
+          <div class="phase">結案</div>
+          <div class="thought"><span class="me">「破了。葡萄牙・里斯本・Alfama。那台黃電車差點害我，最後也是它救了我。」</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT: shareable report card -->
+    <div class="card-col">
+      <div class="report">
+        <div class="r-top"><span>SLEUTH · 結案報告</span><span>CASE #001</span></div>
+        <div class="verdict-label">破案結論</div>
+        <div class="place"><span class="flag">🇵🇹</span> 葡萄牙・里斯本<br>Alfama 阿爾法瑪老城區</div>
+        <div class="meter"><i></i></div>
+        <div class="meter-row"><span>信心度</span><span>92%</span></div>
+        <div class="story">Alfama 是里斯本最古老的城區，熬過 1755 大地震至今。畫面那台黃色 28 路電車，正是它認錯又認對的關鍵指紋。</div>
+        <div class="detour">🕵️ <b>偵探的歧路</b>：中途誤判為巴塞隆納，被「沒有黃電車」這條反證打臉後，自己回頭修正——而救它的，正是那台一開始害它的電車。</div>
+        <div class="r-foot">
+          <span class="cta">換你丟一張街景照 →</span>
+          <span class="site">sleuth.detective</span>
+        </div>
+      </div>
+      <div class="share-hint">↑ 這張是 9:16 直式圖卡，一鍵存圖發 Threads / IG</div>
+    </div>
+
+  </div>
+
+  <footer>
+    <b>Sleuth 雲端偵探</b> — 會自己查證、推理、還會被假線索騙到再自己抓回來的 AI 偵探<br>
+    Mockup by 丁丁當 · 套用 Kevin 品牌色（陶土橘 #D87C56 ／ 深森綠 #2D5F4E ／ 米白）
+  </footer>
+
+</div>
+</body>
+</html>
